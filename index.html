@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Problem Pathfinder · Diamond Hands Development</title>
+  <meta name="description" content="Problem Pathfinder: multi-step math word problems for every grade, with hints, worked solutions and Classroom Credits.">
+  <meta name="theme-color" content="#0b1838">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <!-- Home -->
+  <section class="screen" data-screen="home">
+    <header class="top">
+      <div class="logo"><span aria-hidden="true">🧭</span><h1>Problem <b>Pathfinder</b></h1></div>
+      <button type="button" class="icon-btn" data-mute></button>
+    </header>
+    <div class="wrap">
+      <p class="lede">Every word problem is a trail. Read the story, find the math hiding inside, and work your way to the answer. Each expedition is five problems; reach a summit every five expeditions.</p>
+      <h2 class="h">Your grade</h2>
+      <div data-grades></div>
+
+      <div class="trail-card" data-trail hidden>
+        <div class="trail-card__head">
+          <div><h2 data-trail-title></h2><p class="muted" data-trail-sub></p></div>
+          <button type="button" class="btn btn--sun" data-start>Start expedition</button>
+        </div>
+        <svg class="trail" data-trail-svg viewBox="0 0 600 170" role="img" aria-label="Trail progress"></svg>
+        <div class="stats">
+          <div><b data-st-solved>0</b><span>problems solved</span></div>
+          <div><b data-st-first>0%</b><span>first-try rate</span></div>
+          <div><b data-st-summits>0</b><span>summits</span></div>
+        </div>
+        <button type="button" class="link-btn" data-journal>📓 Field journal</button>
+      </div>
+
+      <div class="classroom" data-classroom></div>
+      <p class="foot">A <a href="https://diamondhands89.github.io/Diamond-Hub/" target="_blank" rel="noopener">Diamond Hands</a> learning game · Progress saves in this browser.</p>
+    </div>
+  </section>
+
+  <!-- Expedition -->
+  <section class="screen" data-screen="trek" hidden>
+    <div class="wrap">
+      <div class="subhead">
+        <button type="button" class="icon-btn" data-quit aria-label="Leave expedition">✕</button>
+        <div class="stops" data-stops></div>
+      </div>
+      <article class="problem">
+        <span class="problem__theme" data-theme></span>
+        <p class="problem__text" data-text></p>
+        <p class="problem__ask" data-ask></p>
+        <form class="answer" data-form>
+          <label class="sr-only" for="ans">Your answer</label>
+          <div class="answer__box">
+            <span class="answer__pre" data-pre></span>
+            <input id="ans" name="ans" autocomplete="off" inputmode="text" enterkeyhint="go" placeholder="Answer">
+            <span class="answer__unit" data-unit></span>
+          </div>
+          <button class="btn btn--sun">Check</button>
+        </form>
+        <p class="answer__hint">Numbers, decimals, fractions like 3/4 and negatives like -4 all work. Units are optional.</p>
+        <div class="tips" data-tips></div>
+        <button type="button" class="link-btn" data-hint>💡 Trail hint</button>
+        <div class="feedback" data-feedback aria-live="polite"></div>
+        <div class="solution" data-solution hidden></div>
+        <button type="button" class="btn btn--sun btn--block" data-next hidden>Next stop</button>
+      </article>
+      <p class="scoring">First try with no hints = full points. Each hint or a second try earns less.</p>
+    </div>
+  </section>
+
+  <!-- Camp: results -->
+  <section class="screen" data-screen="camp" hidden>
+    <div class="wrap center">
+      <div class="flag" aria-hidden="true">⛺</div>
+      <h2 class="camp__title" data-c-title>Expedition complete!</h2>
+      <p class="muted" data-c-sub></p>
+      <div class="camp__stops" data-c-stops></div>
+      <div class="earn">
+        <div><b data-c-score></b><span>trail points</span></div>
+        <div class="earn--cr"><b data-c-credits></b><span>Classroom Credits</span></div>
+      </div>
+      <p class="muted small" data-c-note></p>
+      <div class="actions">
+        <button type="button" class="btn btn--sun" data-again>Next expedition</button>
+        <button type="button" class="btn" data-go="home">Trail map</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Field journal -->
+  <section class="screen" data-screen="journal" hidden>
+    <div class="wrap">
+      <div class="subhead"><button type="button" class="icon-btn" data-go="home" aria-label="Back">←</button><h2>Field journal</h2></div>
+      <div data-entries></div>
+    </div>
+  </section>
+</body>
+</html>
